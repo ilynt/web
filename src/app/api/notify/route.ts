@@ -1,18 +1,16 @@
 import { works } from "@/content/works";
-import { clean, isEmail, line, mailResponse, rateLimited, sendMail } from "@/lib/mail";
+import { mailResponse, sendMail } from "@/lib/mail";
+import { clean, foreignOrigin, isEmail, line, rateLimited, readJson } from "@/lib/request";
 
 // "Tell me when it ships" requests for lab entries that are not live yet.
 // Each request is emailed to the lab inbox; there is no stored list.
 export async function POST(request: Request) {
-  let body: { email?: unknown; work?: unknown; website?: unknown };
-  try {
-    body = await request.json();
-  } catch {
-    return Response.json({ error: "invalid_json" }, { status: 400 });
-  }
+  if (foreignOrigin(request)) return Response.json({ error: "origin" }, { status: 403 });
+  const body = await readJson(request);
+  if (!body) return Response.json({ error: "invalid_json" }, { status: 400 });
 
   if (clean(body.website, 200)) return Response.json({ ok: true });
-  if (rateLimited(request)) return Response.json({ error: "rate_limited" }, { status: 429 });
+  if (rateLimited(request, "notify")) return Response.json({ error: "rate_limited" }, { status: 429 });
 
   const email = line(body.email, 200);
   const work = works.find((w) => w.slug === line(body.work, 120) && w.status !== "live");

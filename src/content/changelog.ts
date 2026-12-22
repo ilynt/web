@@ -12,6 +12,16 @@ export type ChangelogEntry = {
 };
 
 const labEntries: ChangelogEntry[] = [
+  {
+    date: "2026-12-22",
+    text: "Awesome Turkish Datasets, an open catalog of Turkish datasets, moved to Ilynt Labs with a new address at awesome-turkish-datasets.ilyntlabs.com.",
+    work: "awesome-turkish-datasets",
+  },
+  {
+    date: "2026-12-22",
+    text: "Sinyra is now Radar (AI Ürün Radarı), with a new website at radar.ilyntlabs.com and its source code public on GitHub.",
+    work: "radar",
+  },
   { date: "2026-10-14", text: "Privacy notice published; lab entries in development accept release notifications." },
   { date: "2026-10-13", text: "Accepted into the Kiro startup program." },
   {

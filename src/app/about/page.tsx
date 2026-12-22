@@ -49,7 +49,9 @@ const faq = [
     ? [
         {
           q: "Which programs support Ilynt Labs?",
-          a: supporters.map((s) => `${s.name} (since ${monthYear(s.since)}): ${s.description}`).join(" "),
+          a: supporters
+            .map((s) => `${s.name}${s.since ? ` (since ${monthYear(s.since)})` : ""}: ${s.description}`)
+            .join(" "),
         },
       ]
     : []),
@@ -96,8 +98,8 @@ export default function AboutPage() {
             <p>{site.description}</p>
             <p>
               Work starts with a concrete question and a small build. Some builds become products, like{" "}
-              <Link href="/products/sinyra" className="link">
-                Sinyra
+              <Link href="/products/radar" className="link">
+                Radar
               </Link>
               ; some become datasets or open-source tools; some stay experiments. Everything gets a number in the{" "}
               <Link href="/lab" className="link">

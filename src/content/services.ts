@@ -46,7 +46,7 @@ export const services: Service[] = [
     description: [
       "Every organization needs something different from AI: classifying documents, producing reports, routing requests, extracting data or taking actions in internal systems.",
       "We build these as software that connects to the organization's APIs, databases and business tools, logs what it does at each step, and asks for human approval where needed.",
-      "The collect, classify, score and summarize pipeline behind Sinyra is one example of this kind of process.",
+      "The collect, classify, score, write and check pipeline behind Radar is one example of this kind of process.",
     ],
     includes: [
       "Process analysis and model selection",
@@ -61,7 +61,7 @@ export const services: Service[] = [
       "Work that extracts structured information from unstructured data",
     ],
     areas: ["agents", "tool-calling", "automation", "data-pipelines"],
-    relatedWorks: ["sinyra", "turkish-tool-calling-dataset"],
+    relatedWorks: ["radar", "turkish-tool-calling-dataset"],
   },
   {
     slug: "web-and-app-development",
@@ -103,5 +103,11 @@ export const supporters: Supporter[] = [
     href: "https://kiro.dev/startups/",
     description: "Credits for Kiro, an agentic development environment, provided through AWS Startups.",
     since: "2026-10-13",
+  },
+  {
+    name: "AWS Activate",
+    relation: "Founders tier",
+    href: "https://aws.amazon.com/startups/credits/",
+    description: "AWS credits provided through the Founders tier of AWS Activate.",
   },
 ];

@@ -32,7 +32,7 @@ export function GET() {
       ? [
           "## Programs",
           "",
-          ...supporters.map((s) => `- [${s.name}](${s.href}) (since ${s.since}): ${s.description}`),
+          ...supporters.map((s) => `- [${s.name}](${s.href})${s.since ? ` (since ${s.since})` : ""}: ${s.description}`),
           "",
         ]
       : []),

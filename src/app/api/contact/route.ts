@@ -1,18 +1,16 @@
-import { contactTopics, type ContactPayload } from "@/content/contact";
-import { clean, isEmail, line, mailResponse, rateLimited, sendMail } from "@/lib/mail";
+import { contactTopics } from "@/content/contact";
+import { mailResponse, sendMail } from "@/lib/mail";
+import { clean, foreignOrigin, isEmail, line, rateLimited, readJson } from "@/lib/request";
 
 // Contact form submissions → email to the lab inbox (see src/lib/mail.ts).
 export async function POST(request: Request) {
-  let body: Partial<ContactPayload>;
-  try {
-    body = await request.json();
-  } catch {
-    return Response.json({ error: "invalid_json" }, { status: 400 });
-  }
+  if (foreignOrigin(request)) return Response.json({ error: "origin" }, { status: 403 });
+  const body = await readJson(request);
+  if (!body) return Response.json({ error: "invalid_json" }, { status: 400 });
 
   // Bots fill every field; pretend success.
   if (clean(body.website, 200)) return Response.json({ ok: true });
-  if (rateLimited(request)) return Response.json({ error: "rate_limited" }, { status: 429 });
+  if (rateLimited(request, "contact")) return Response.json({ error: "rate_limited" }, { status: 429 });
 
   const data = {
     name: line(body.name, 120),

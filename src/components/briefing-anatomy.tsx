@@ -1,11 +1,11 @@
 import { InView } from "./in-view";
 import { SpatialTilt } from "./spatial-tilt";
 
-// Schematic of a Sinyra email: structure only, no real or invented headlines.
+// Schematic of a Radar (AI Ürün Radarı) email: structure only, no real or invented headlines.
 const rows = [
-  { label: "Product launch", score: 94, width: "82%" },
-  { label: "Model update", score: 81, width: "68%" },
-  { label: "Product launch", score: 72, width: "74%" },
+  { label: "Company", score: 94, width: "82%" },
+  { label: "Company", score: 81, width: "68%" },
+  { label: "Company", score: 72, width: "74%" },
 ];
 
 export function BriefingAnatomy() {
@@ -17,8 +17,8 @@ export function BriefingAnatomy() {
           aria-hidden="true"
         >
           <div className="flex items-center justify-between border-b border-line pb-4">
-            <span className="font-medium">Sinyra</span>
-            <span className="meta text-faint">Weekday · 18:00</span>
+            <span className="font-medium">AI Ürün Radarı</span>
+            <span className="meta text-faint">18:00–19:00</span>
           </div>
           <ul className="mt-2">
             {rows.map((row, i) => (
@@ -43,7 +43,7 @@ export function BriefingAnatomy() {
         </div>
       </SpatialTilt>
       <figcaption className="meta mt-6 text-faint">
-        Briefing structure — impact score, category, Turkish summary, source link.
+        Briefing structure — impact score, company, Turkish summary, source link.
       </figcaption>
     </InView>
   );

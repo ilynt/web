@@ -11,7 +11,10 @@ export function Pipeline({ steps }: { steps: { title: string; text: string }[] }
       >
         <div className="rail-pulse h-px w-1/5 opacity-0 bg-gradient-to-r from-transparent via-accent to-transparent" />
       </div>
-      <ol className="grid gap-8 md:grid-cols-5 md:gap-6">
+      <ol
+        className="grid gap-8 md:grid-cols-[repeat(var(--steps),minmax(0,1fr))] md:gap-6"
+        style={{ "--steps": steps.length } as React.CSSProperties}
+      >
         {steps.map((step, i) => (
           <li key={step.title} className="relative border-l border-line pl-5 md:border-l-0 md:pl-0">
             <span

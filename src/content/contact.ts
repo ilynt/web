@@ -4,7 +4,7 @@ import { services } from "./services";
 // can link to /contact with their context attached.
 export const contactTopics = [
   ...services.map((s) => ({ id: s.slug, label: s.name })),
-  { id: "sinyra", label: "Sinyra" },
+  { id: "radar", label: "Radar (AI Ürün Radarı)" },
   { id: "collaboration", label: "Research or open-source collaboration" },
   { id: "other", label: "Something else" },
 ];

@@ -92,12 +92,6 @@ export function SiteFooter() {
           <Link href="/privacy" className="inline-block py-1 hover:text-fg">
             Privacy
           </Link>
-          <a href="/llms.txt" className="inline-block py-1 hover:text-fg">
-            llms.txt
-          </a>
-          <a href="/sitemap.xml" className="inline-block py-1 hover:text-fg">
-            Sitemap
-          </a>
         </p>
       </div>
     </footer>

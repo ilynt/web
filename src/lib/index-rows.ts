@@ -9,6 +9,8 @@ export function toIndexRows(list: Work[]): IndexRow[] {
     slug: w.slug,
     href: workPath(w),
     name: w.name,
+    fullName: w.fullName,
+    lang: w.inLanguage,
     tagline: w.tagline,
     kind: kindLabel[w.kind],
     status: w.status,

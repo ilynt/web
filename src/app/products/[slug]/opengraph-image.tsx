@@ -14,7 +14,7 @@ export default async function Image({ params }: { params: Promise<{ slug: string
   const work = products.find((p) => p.slug === slug)!;
   return renderOg({
     title: `${work.name} — ${work.tagline}`,
-    meta: `${work.id} · Product`,
+    meta: [work.id, "Product", work.fullName].filter(Boolean).join(" · "),
     accent: statusLabel[work.status],
   });
 }
