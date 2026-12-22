@@ -92,7 +92,7 @@ export function getService(slug: string) {
   return services.find((s) => s.slug === slug);
 }
 
-// Organizations, programs and platforms that support Ilynt Labs.
+// Organizations, programs and platforms that support ILYNT Labs.
 // Plain text only: no logos, and no wording that implies partnership,
 // sponsorship or investment (see AWS trademark guidelines for AWS programs).
 // Up to three entries render as one compact line on the homepage.

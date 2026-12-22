@@ -72,7 +72,7 @@ export default function HomePage() {
       {/* Lab index */}
       <section id="work" aria-labelledby="work-title" className="wrap scroll-mt-20 pt-24 md:pt-36">
         <SectionHead id="work-title" title="The lab index">
-          <p>Everything Ilynt Labs builds gets the next number, and keeps it from research to release.</p>
+          <p>Everything ILYNT Labs builds gets the next number, and keeps it from research to release.</p>
         </SectionHead>
         <div className="mt-14">
           <WorkIndex rows={toIndexRows(works)} nextId={nextWorkId()} />
@@ -174,7 +174,7 @@ export default function HomePage() {
             <p className="text-2xl font-medium tracking-tight">{founder.name}</p>
             <p className="meta mt-2 text-muted">{founder.role}</p>
             <p className="prose-lab mt-6">
-              Ilynt Labs is founded and run by {founder.name}, who designs and builds its products, datasets and client
+              ILYNT Labs is founded and run by {founder.name}, who designs and builds its products, datasets and client
               systems.
             </p>
             <p className="mt-6 flex gap-6">

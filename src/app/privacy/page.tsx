@@ -9,7 +9,7 @@ const updated = "2026-10-14";
 export const metadata = pageMetadata({
   title: "Privacy",
   description:
-    "How Ilynt Labs handles personal data from the contact form, release notifications, email and website analytics, and how to exercise your rights.",
+    "How ILYNT Labs handles personal data from the contact form, release notifications, email and website analytics, and how to exercise your rights.",
   path: "/privacy",
 });
 

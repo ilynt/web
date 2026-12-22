@@ -1,7 +1,7 @@
 import { products, statusLabel } from "@/content/works";
 import { ogSize, renderOg } from "@/lib/og";
 
-export const alt = "Ilynt Labs product";
+export const alt = "ILYNT Labs product";
 export const size = ogSize;
 export const contentType = "image/png";
 

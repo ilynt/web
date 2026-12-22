@@ -129,7 +129,7 @@ export function WorkDetail({ work }: { work: Work }) {
                   <dt className="meta pt-0.5 text-faint">Built by</dt>
                   <dd className="text-right">
                     <Link href="/about" className="link">
-                      Ilynt Labs
+                      ILYNT Labs
                     </Link>
                   </dd>
                 </div>

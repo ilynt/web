@@ -60,7 +60,7 @@ export function renderOg({ title, meta, accent }: { title: string; meta: string;
           <circle cx="23" cy="10" r="4.5" fill="none" stroke="#ecebe6" strokeWidth="2" />
           <path d="M12.2 18.8 19.8 13.2" stroke="#ecebe6" strokeWidth="2" strokeLinecap="round" />
         </svg>
-        Ilynt Labs
+        ILYNT Labs
       </div>
       <div style={{ display: "flex", flexDirection: "column", gap: 28 }}>
         <div style={{ fontSize: 76, lineHeight: 1.02, letterSpacing: -3, maxWidth: 980 }}>{title}</div>

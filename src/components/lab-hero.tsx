@@ -31,12 +31,12 @@ export function LabHero({ entries, nextId }: { entries: HeroEntry[]; nextId: str
         className="absolute inset-0 [mask-image:linear-gradient(to_bottom,black_70%,transparent)]"
       />
       <div className="wrap relative flex min-h-[calc(100svh-6rem)] flex-col justify-between gap-12 pt-14 md:min-h-[calc(100svh-4rem)] md:pt-[clamp(2.5rem,8svh,6rem)]">
-        <div className="max-w-[min(56rem,100%)]">
+        <div className="max-w-[min(56rem,100%)] lg:max-w-[min(56rem,calc(63vw-3.5rem-var(--gutter)))]">
           <p className="meta text-muted">
             <Decode text="Independent AI product & R&D studio, Türkiye" />
           </p>
-          <h1 id="hero-title" className="display mt-7 text-[clamp(2.75rem,min(7.4vw,11svh),7rem)]">
-            <RiseText text="Ilynt Labs builds AI products, datasets and systems, and ships them." />
+          <h1 id="hero-title" className="display mt-7 text-[clamp(2.75rem,min(6.9vw,10.2svh),6.5rem)]">
+            <RiseText text="ILYNT Labs builds AI products, datasets and systems, and ships them." />
           </h1>
           <p className="prose-lab fade-up mt-8 max-w-lg text-lg" style={{ "--d": "550ms" } as React.CSSProperties}>
             We ship our own products, and build RAG, tool calling and automation systems for organizations.
@@ -76,13 +76,16 @@ export function LabHero({ entries, nextId }: { entries: HeroEntry[]; nextId: str
               </Link>
             </li>
           ))}
-          <li aria-hidden="true" className="hidden items-center gap-5 px-[var(--gutter)] py-5 text-faint lg:flex">
-            <span className="dot-grid size-10 [background-size:8px_8px]" />
-            <span>
-              <span className="block">Next entry</span>
-              <span className="mt-1 block text-sm">{nextId}</span>
-            </span>
-          </li>
+          {/* Fills the open slot of the last row; left out when the entries already fill it. */}
+          {entries.length % 3 !== 0 && (
+            <li aria-hidden="true" className="hidden items-center gap-5 px-[var(--gutter)] py-5 text-faint lg:flex">
+              <span className="dot-grid size-10 [background-size:8px_8px]" />
+              <span>
+                <span className="block">Next entry</span>
+                <span className="mt-1 block text-sm">{nextId}</span>
+              </span>
+            </li>
+          )}
         </ul>
       </div>
     </section>

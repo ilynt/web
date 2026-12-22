@@ -14,7 +14,7 @@ export type ChangelogEntry = {
 const labEntries: ChangelogEntry[] = [
   {
     date: "2026-12-22",
-    text: "Awesome Turkish Datasets, an open catalog of Turkish datasets, moved to Ilynt Labs with a new address at awesome-turkish-datasets.ilyntlabs.com.",
+    text: "Awesome Turkish Datasets, an open catalog of Turkish datasets, moved to ILYNT Labs with a new address at awesome-turkish-datasets.ilyntlabs.com.",
     work: "awesome-turkish-datasets",
   },
   {

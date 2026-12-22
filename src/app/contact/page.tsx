@@ -7,7 +7,7 @@ import { absoluteUrl, breadcrumbLd, graph, ids, pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
   title: "Contact",
-  description: `Contact Ilynt Labs about enterprise RAG systems, custom AI software, web development or the lab's products. Email ${site.email}.`,
+  description: `Contact ILYNT Labs about enterprise RAG systems, custom AI software, web development or the lab's products. Email ${site.email}.`,
   path: "/contact",
 });
 

@@ -47,7 +47,7 @@ export const works: Work[] = [
     inLanguage: "tr",
     links: [
       { label: "Subscribe", href: "https://radar.ilyntlabs.com" },
-      { label: "Source on GitHub", href: "https://github.com/ilynt/ai-urun-radari" },
+      { label: "Source on GitHub", href: "https://github.com/ilynt/radar" },
     ],
     notes: [{ text: "New name and website; source code public on GitHub." }],
     software: {
@@ -69,7 +69,7 @@ export const works: Work[] = [
     description: [
       "Tool calling is a language model's ability to pick the right tool for a request and call it with valid arguments. Most training and evaluation data for this is in English.",
       "We are building a pipeline that generates examples made of a Turkish request, a set of function definitions and the expected call. Each example is checked for structural and argument correctness before it enters the dataset.",
-      "The dataset will be published under the Ilynt Labs organization on Hugging Face.",
+      "The dataset will be published under the ILYNT Labs organization on Hugging Face.",
     ],
     rationale:
       "Building agents and automation for Turkish-speaking users requires models that call tools reliably from Turkish input. Measuring and improving that needs Turkish-specific data.",
@@ -123,7 +123,7 @@ export const works: Work[] = [
       { label: "Browse the catalog", href: "https://awesome-turkish-datasets.ilyntlabs.com" },
       { label: "Source on GitHub", href: "https://github.com/ilynt/awesome-turkish-datasets" },
     ],
-    notes: [{ text: "Repository and website moved to Ilynt Labs." }],
+    notes: [{ text: "Repository and website moved to ILYNT Labs." }],
   },
 ];
 
