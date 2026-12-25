@@ -18,7 +18,7 @@ export const works: Work[] = [
     description: [
       "Radar follows announcements from companies such as OpenAI, Google, Anthropic, Meta, Microsoft, AWS, Mistral, xAI, NVIDIA and Apple, along with publications such as TechCrunch, The Verge and Ars Technica.",
       "Only real product, feature and model updates are included. Guides, rumours and funding news are filtered out. Stories already sent are remembered for 45 days, so the same story is not repeated.",
-      "Each story says what changed, why it matters and who can use it, with a link to the source. If there is no suitable news that day, no email is sent.",
+      "Main stories say what changed, why it matters and who can use it; shorter items give only the headline. Every item links to its source. If there is no suitable news that day, no email is sent.",
       "The website has a sign-up form, a newsletter archive and an RSS feed. Every email includes a one-click unsubscribe link. The code is open source. The product was previously called Sinyra.",
     ],
     rationale:
