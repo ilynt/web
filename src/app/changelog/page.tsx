@@ -8,7 +8,7 @@ import { breadcrumbLd, graph, pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
   title: "Changelog",
-  description: "A dated record of what Ilynt Labs has shipped: products, datasets, releases and changes to the lab.",
+  description: "A dated record of what ILYNT Labs has shipped: products, datasets, releases and changes to the lab.",
   path: "/changelog",
 });
 
@@ -34,7 +34,7 @@ export default function ChangelogPage() {
           )}
         />
         <header className="max-w-4xl border-b border-line pb-16">
-          <p className="meta text-faint">Ilynt Labs — Changelog</p>
+          <p className="meta text-faint">ILYNT Labs — Changelog</p>
           <h1 className="display mt-8 text-[clamp(3rem,8vw,7rem)]">Changelog</h1>
           <p className="prose-lab mt-8 max-w-xl">
             What shipped, and when. Releases, status changes and milestones across the{" "}

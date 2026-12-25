@@ -10,7 +10,7 @@ import { absoluteUrl, breadcrumbLd, graph, pageMetadata } from "@/lib/seo";
 export const metadata = pageMetadata({
   title: "Lab index",
   description:
-    "The Ilynt Labs index: every product, dataset and experiment the lab builds, numbered in order with its current state.",
+    "The ILYNT Labs index: every product, dataset and experiment the lab builds, numbered in order with its current state.",
   path: "/lab",
 });
 
@@ -47,10 +47,10 @@ export default function LabPage() {
         />
         <header className="grid gap-10 border-b border-line pb-16 md:grid-cols-12">
           <div className="md:col-span-8">
-            <p className="meta text-faint">Ilynt Labs — Index</p>
+            <p className="meta text-faint">ILYNT Labs — Index</p>
             <h1 className="display mt-8 text-[clamp(3rem,8vw,7rem)]">Lab index</h1>
             <p className="prose-lab mt-8 max-w-xl">
-              Every product, dataset, experiment and open-source project from Ilynt Labs gets a sequential number and a
+              Every product, dataset, experiment and open-source project from ILYNT Labs gets a sequential number and a
               state. Products have their own pages; datasets and experiments live in the lab.
             </p>
           </div>

@@ -94,7 +94,7 @@ export function workLd(work: Work): Json {
       "@type": "SoftwareApplication",
       "@id": `${url}#software`,
       name: work.name,
-      alternateName: work.alternateName,
+      alternateName: [work.fullName, work.alternateName].filter(Boolean),
       url: work.links[0]?.href ?? url,
       mainEntityOfPage: url,
       description: work.summary,

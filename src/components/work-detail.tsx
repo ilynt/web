@@ -13,7 +13,7 @@ import { WorkGlyph } from "./work-glyph";
 
 // Optional per-entry visuals, keyed by slug.
 const visuals: Record<string, React.ReactNode> = {
-  sinyra: (
+  radar: (
     <>
       <BriefingAnatomy />
       <p className="meta mt-3 text-muted">
@@ -66,6 +66,11 @@ export function WorkDetail({ work }: { work: Work }) {
             <WorkTitleTransition slug={work.slug}>
               <h1 className="display mt-6 w-fit text-[clamp(3rem,9vw,8rem)]">{work.name}</h1>
             </WorkTitleTransition>
+            {work.fullName && (
+              <p lang={work.inLanguage} className="meta mt-4 text-faint">
+                {work.fullName}
+              </p>
+            )}
             <p className="mt-6 max-w-2xl text-xl leading-snug md:text-2xl">{work.tagline}</p>
             {work.links.length > 0 && (
               <div className="mt-10 flex flex-wrap gap-3">
@@ -124,7 +129,7 @@ export function WorkDetail({ work }: { work: Work }) {
                   <dt className="meta pt-0.5 text-faint">Built by</dt>
                   <dd className="text-right">
                     <Link href="/about" className="link">
-                      Ilynt Labs
+                      ILYNT Labs
                     </Link>
                   </dd>
                 </div>

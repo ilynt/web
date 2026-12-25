@@ -1,10 +1,20 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import type { WorkStatus } from "@/content/types";
+import { glyphCells } from "./work-glyph";
 
-// A dot matrix where a slow noise field lights up sparse "signals" and the
-// pointer sends a faint ripple through the grid. Decorative only: the CSS dot
-// grid underneath is the fallback when WebGL is unavailable.
+// A dot matrix that draws the 5×5 mark of a lab entry at poster size: the mark
+// resolves out of slow noise, and the pointer sends a faint ripple through the
+// grid. Decorative only: the CSS dot grid underneath is the fallback when WebGL
+// is unavailable.
+
+// Same hues as --accent, --amber and --blue.
+const statusRgb: Record<WorkStatus, [number, number, number]> = {
+  live: [0.784, 0.961, 0.235],
+  building: [0.941, 0.706, 0.298],
+  research: [0.553, 0.706, 1],
+};
 
 const VERT = `
 attribute vec2 a;
@@ -19,6 +29,11 @@ uniform vec2 uPointer;
 uniform float uPointerOn;
 uniform float uCell;
 uniform float uScroll;
+uniform sampler2D uGlyph; // red: previous mark, green: current mark
+uniform float uMix;
+uniform vec4 uBox; // mark's left and bottom edge, cell size and strength, in dots
+uniform vec3 uFrom;
+uniform vec3 uTo;
 
 float hash(vec2 p) {
   p = fract(p * vec2(123.34, 456.21));
@@ -44,18 +59,26 @@ void main() {
   vec2 drift = vec2(t * 0.045, t * 0.03 - uScroll * 6.0);
   float n = noise(id * 0.075 + drift) * 0.65
           + noise(id * 0.21 - vec2(t * 0.02, t * 0.05)) * 0.35;
-  float signal = smoothstep(0.7, 0.9, n) * step(0.4, hash(id));
+  float signal = smoothstep(0.74, 0.92, n) * step(0.4, hash(id)) * 0.45;
+  signal *= smoothstep(0.45, 0.65, p.x / uRes.x); // keep the text side quiet
+
+  // Each dot switches from the old mark to the new one at its own moment.
+  vec2 cell = floor((id - uBox.xy) / uBox.z);
+  float inside = step(0.0, cell.x) * step(cell.x, 4.0) * step(0.0, cell.y) * step(cell.y, 4.0);
+  vec2 marks = texture2D(uGlyph, (vec2(cell.x, 4.0 - cell.y) + 0.5) / 5.0).rg * inside;
+  float turned = smoothstep(0.0, 0.25, uMix * 1.25 - hash(id + 7.0));
+  float mark = mix(marks.r, marks.g, turned) * uBox.w * (0.72 + 0.28 * noise(id * 0.35 + t * 0.35));
 
   float d = distance(center, uPointer) / (uCell * 14.0);
   float ripple = uPointerOn * exp(-d * d * 2.2) * (0.55 + 0.45 * sin(d * 9.0 - t * 2.6));
 
-  float energy = clamp(0.12 + signal * 0.9 + ripple * 0.55, 0.0, 1.0);
-  float r = mix(0.06, 0.26, energy);
+  float energy = clamp(0.12 + signal * 0.9 + mark * 0.88 + ripple * 0.55, 0.0, 1.0);
+  float r = mix(0.06, 0.34, energy);
   float dotMask = 1.0 - smoothstep(r - 0.05, r + 0.02, length(local));
 
   vec3 base = vec3(0.925, 0.92, 0.9);
-  vec3 accent = vec3(0.784, 0.961, 0.235);
-  vec3 col = mix(base, accent, smoothstep(0.35, 1.0, signal + ripple * 0.4));
+  vec3 accent = mix(uFrom, uTo, turned);
+  vec3 col = mix(base, accent, clamp(mark * 1.4 + smoothstep(0.35, 1.0, ripple * 0.4), 0.0, 1.0));
   float alpha = dotMask * mix(0.16, 0.95, energy) * (1.0 - clamp(uScroll, 0.0, 1.0) * 0.75);
   gl_FragColor = vec4(col * alpha, alpha);
 }
@@ -68,10 +91,25 @@ function compile(gl: WebGLRenderingContext, type: number, src: string) {
   return gl.getShaderParameter(s, gl.COMPILE_STATUS) ? s : null;
 }
 
-export function SignalField({ className = "" }: { className?: string }) {
+export function SignalField({
+  seed,
+  status,
+  className = "",
+}: {
+  seed: string;
+  status: WorkStatus;
+  className?: string;
+}) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const latest = useRef({ seed, status });
+  const show = useRef<((seed: string, status: WorkStatus) => void) | null>(null);
   const [ready, setReady] = useState(false);
   const [armed, setArmed] = useState(false);
+
+  useEffect(() => {
+    latest.current = { seed, status };
+    show.current?.(seed, status);
+  }, [seed, status]);
 
   // Start the GPU work once the main thread is idle, after hydration.
   useEffect(() => {
@@ -116,6 +154,32 @@ export function SignalField({ className = "" }: { className?: string }) {
     const uPointerOn = gl.getUniformLocation(prog, "uPointerOn");
     const uCell = gl.getUniformLocation(prog, "uCell");
     const uScroll = gl.getUniformLocation(prog, "uScroll");
+    const uMix = gl.getUniformLocation(prog, "uMix");
+    const uBox = gl.getUniformLocation(prog, "uBox");
+    const uFrom = gl.getUniformLocation(prog, "uFrom");
+    const uTo = gl.getUniformLocation(prog, "uTo");
+
+    gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
+    for (const p of [gl.TEXTURE_MIN_FILTER, gl.TEXTURE_MAG_FILTER]) gl.texParameteri(gl.TEXTURE_2D, p, gl.NEAREST);
+    for (const p of [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T]) gl.texParameteri(gl.TEXTURE_2D, p, gl.CLAMP_TO_EDGE);
+    let cells: boolean[] = new Array(25).fill(false);
+    let rgb = statusRgb[latest.current.status];
+    let current = "";
+    let changed = 0;
+    const setMark = (nextSeed: string, nextStatus: WorkStatus) => {
+      if (nextSeed === current) return;
+      const next = glyphCells(nextSeed);
+      const px = new Uint8Array(100);
+      next.forEach((on, i) => px.set([cells[i] ? 255 : 0, on ? 255 : 0, 0, 255], i * 4));
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 5, 5, 0, gl.RGBA, gl.UNSIGNED_BYTE, px);
+      gl.uniform3fv(uFrom, rgb);
+      gl.uniform3fv(uTo, statusRgb[nextStatus]);
+      cells = next;
+      rgb = statusRgb[nextStatus];
+      current = nextSeed;
+      changed = performance.now();
+      if (reduced.matches) draw(18);
+    };
     // Phones and touch devices: lower resolution and 30fps.
     const lowPower = window.matchMedia("(pointer: coarse), (max-width: 767px)").matches;
     let lastFrame = 0;
@@ -150,7 +214,17 @@ export function SignalField({ className = "" }: { className?: string }) {
       gl.uniform1f(uTime, t);
       gl.uniform2f(uPointer, pointer.x, pointer.y);
       gl.uniform1f(uPointerOn, reduced.matches ? 0 : pointer.on);
-      gl.uniform1f(uCell, 16 * dpr);
+      // Wide screens: the mark stands at the right. Narrow ones: large and faint behind the text.
+      const cell = 16 * dpr;
+      const cols = canvas.width / cell;
+      const rowsUp = canvas.height / cell;
+      const wide = canvas.width / dpr >= 1024;
+      const size = Math.max(3, Math.floor(wide ? Math.min(cols * 0.37, rowsUp * 0.74) / 5 : cols / 5));
+      const left = wide ? cols - size * 5 - 3 : (cols - size * 5) / 2;
+      const bottom = wide ? rowsUp - size * 5 - 4 : rowsUp - size * 5 - 6;
+      gl.uniform4f(uBox, Math.round(left), Math.round(bottom), size, wide ? 1 : 0.18);
+      gl.uniform1f(uMix, reduced.matches ? 1 : Math.min(1, (performance.now() - changed) / 900));
+      gl.uniform1f(uCell, cell);
       gl.uniform1f(uScroll, scroll);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
     };
@@ -201,12 +275,15 @@ export function SignalField({ className = "" }: { className?: string }) {
     window.addEventListener("scroll", onScroll, { passive: true });
     document.documentElement.addEventListener("pointerleave", onLeave);
 
+    setMark(latest.current.seed, latest.current.status);
+    show.current = setMark;
     resize();
     draw(18);
     play();
     setReady(true);
 
     return () => {
+      show.current = null;
       cancelAnimationFrame(raf);
       ro.disconnect();
       io.disconnect();

@@ -5,7 +5,7 @@ import { useSearchParams } from "next/navigation";
 import { useState } from "react";
 import { contactTopics, ragDeploymentOptions } from "@/content/contact";
 
-type State = "idle" | "sending" | "sent" | "error" | "fallback";
+type State = "idle" | "sending" | "sent" | "error" | "limited" | "fallback";
 
 const field =
   "mt-2 block w-full rounded-md border border-line bg-raised px-4 py-3 text-fg placeholder:text-faint transition-colors focus:border-accent focus:outline-none";
@@ -36,7 +36,7 @@ export function ContactForm({ email }: { email: string }) {
         setMailto(`mailto:${email}?subject=${encodeURIComponent(label)}&body=${encodeURIComponent(body)}`);
         return setState("fallback");
       }
-      setState("error");
+      setState(res.status === 429 ? "limited" : "error");
     } catch {
       setState("error");
     }
@@ -155,6 +155,15 @@ export function ContactForm({ email }: { email: string }) {
           {state === "error" && (
             <>
               Something went wrong. Please write to{" "}
+              <a href={`mailto:${email}`} className="link">
+                {email}
+              </a>
+              .
+            </>
+          )}
+          {state === "limited" && (
+            <>
+              Too many messages from this connection. Try again in ten minutes, or write to{" "}
               <a href={`mailto:${email}`} className="link">
                 {email}
               </a>

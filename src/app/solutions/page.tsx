@@ -7,7 +7,7 @@ import { breadcrumbLd, graph, pageMetadata, serviceLd } from "@/lib/seo";
 export const metadata = pageMetadata({
   title: "AI solutions for organizations",
   description:
-    "Ilynt Labs builds enterprise RAG systems, custom AI software with tool calling and agents, and web applications for organizations.",
+    "ILYNT Labs builds enterprise RAG systems, custom AI software with tool calling and agents, and web applications for organizations.",
   path: "/solutions",
 });
 
@@ -25,7 +25,7 @@ export default function SolutionsPage() {
           )}
         />
         <header className="max-w-4xl border-b border-line pb-16">
-          <p className="meta text-faint">Ilynt Labs — For organizations</p>
+          <p className="meta text-faint">ILYNT Labs — For organizations</p>
           <h1 className="display mt-8 text-[clamp(2.75rem,7vw,6rem)]">
             AI systems built <span className="serif text-accent">for your data</span> and your processes.
           </h1>

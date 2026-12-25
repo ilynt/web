@@ -9,6 +9,8 @@ export type IndexRow = {
   slug: string;
   href: string;
   name: string;
+  fullName?: string;
+  lang: string;
   tagline: string;
   kind: string;
   status: "live" | "building" | "research";
@@ -89,6 +91,11 @@ export function WorkIndex({ rows, nextId }: { rows: IndexRow[]; nextId: string }
                     {row.name}
                   </span>
                 </ViewTransition>
+                {row.fullName && (
+                  <span lang={row.lang} className="meta mt-2 block text-faint">
+                    {row.fullName}
+                  </span>
+                )}
                 <span className="mt-2 block max-w-xl text-muted">{row.tagline}</span>
               </span>
               <span className="meta col-start-2 text-muted md:col-span-2 md:col-start-auto">{row.kind}</span>

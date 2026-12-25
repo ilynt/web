@@ -15,9 +15,9 @@ export function SiteHeader() {
         Skip to content
       </a>
       <div className="wrap flex flex-wrap items-center justify-between gap-x-8 gap-y-2 py-3 md:h-16 md:py-0">
-        <Link href="/" className="group flex items-center gap-2.5" aria-label="Ilynt Labs — home">
+        <Link href="/" className="group flex items-center gap-2.5" aria-label="ILYNT Labs — home">
           <LogoMark className="size-6 text-fg transition-transform duration-500 group-hover:rotate-[-18deg]" />
-          <span className="text-[0.95rem] font-medium tracking-tight">Ilynt Labs</span>
+          <span className="text-[0.95rem] font-medium tracking-tight">ILYNT Labs</span>
         </Link>
         <NavLinks />
       </div>

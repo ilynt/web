@@ -289,7 +289,7 @@ body {
     animation-delay: calc(var(--i, 0) * 45ms);
   }
 
-  /* Sinyra briefing: rows arrive like a feed, scores lock in, bars draw. */
+  /* Radar briefing: rows arrive like a feed, scores lock in, bars draw. */
   [data-inview] .feed-row {
     opacity: 0;
     transform: translateY(14px);
@@ -319,7 +319,7 @@ body {
   }
   [data-inview="true"] .rail-node {
     animation: node-light 4.8s linear infinite;
-    animation-delay: calc(var(--n, 0) * 0.86s + 0.25s);
+    animation-delay: calc(var(--n, 0) * 4.3s / var(--steps, 5) + 0.25s);
   }
 
   /* Facts and grids fill cell by cell. */

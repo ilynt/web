@@ -31,6 +31,9 @@ export type Work = {
   id: string;
   slug: string;
   name: string;
+  /** Full product name when `name` is a short form. Shown beside it, never translated. */
+  fullName?: string;
+  /** Former or other name. */
   alternateName?: string;
   kind: WorkKind;
   status: WorkStatus;
@@ -84,6 +87,6 @@ export type Supporter = {
   href: string;
   /** One factual sentence on what the program provides. Used on /about and in llms.txt. */
   description: string;
-  /** "YYYY-MM-DD" the lab joined. */
-  since: string;
+  /** "YYYY-MM-DD" the lab joined. Leave out when the date is not confirmed. */
+  since?: string;
 };

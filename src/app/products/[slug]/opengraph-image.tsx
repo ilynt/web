@@ -1,7 +1,7 @@
 import { products, statusLabel } from "@/content/works";
 import { ogSize, renderOg } from "@/lib/og";
 
-export const alt = "Ilynt Labs product";
+export const alt = "ILYNT Labs product";
 export const size = ogSize;
 export const contentType = "image/png";
 
@@ -14,7 +14,7 @@ export default async function Image({ params }: { params: Promise<{ slug: string
   const work = products.find((p) => p.slug === slug)!;
   return renderOg({
     title: `${work.name} — ${work.tagline}`,
-    meta: `${work.id} · Product`,
+    meta: [work.id, "Product", work.fullName].filter(Boolean).join(" · "),
     accent: statusLabel[work.status],
   });
 }

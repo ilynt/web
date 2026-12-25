@@ -9,7 +9,7 @@ import { absoluteUrl, breadcrumbLd, graph, ids, pageMetadata } from "@/lib/seo";
 export const metadata = pageMetadata({
   title: "About",
   description:
-    "About Ilynt Labs: an independent AI product and R&D studio in Türkiye founded by Bilal Abiç. What the lab builds, who is behind it and where to find it.",
+    "About ILYNT Labs: an independent AI product and R&D studio in Türkiye founded by Bilal Abiç. What the lab builds, who is behind it and where to find it.",
   path: "/about",
 });
 
@@ -19,42 +19,44 @@ const monthYear = (date: string) =>
 // Plain question/answer pairs: the most citable form of the lab's key facts.
 const faq = [
   {
-    q: "What is Ilynt Labs?",
+    q: "What is ILYNT Labs?",
     a: `${site.name} is an independent AI product and R&D studio based in Türkiye. It builds its own AI products and datasets and develops AI systems for organizations.`,
   },
   {
-    q: "What does Ilynt Labs work on?",
+    q: "What does ILYNT Labs work on?",
     a: `${areas.map((a) => a.name).join(", ")}.`,
   },
   {
-    q: "What products has Ilynt Labs built?",
+    q: "What products has ILYNT Labs built?",
     a: products.map((p) => `${p.name}: ${p.summary}`).join(" "),
   },
   {
-    q: "What is Ilynt Labs building now?",
+    q: "What is ILYNT Labs building now?",
     a: works
       .filter((w) => w.status !== "live")
       .map((w) => `${w.name}: ${w.summary}`)
       .join(" "),
   },
   {
-    q: "What does Ilynt Labs offer organizations?",
+    q: "What does ILYNT Labs offer organizations?",
     a: services.map((s) => `${s.name} — ${s.summary}`).join(" "),
   },
   {
-    q: "Who is behind Ilynt Labs?",
+    q: "Who is behind ILYNT Labs?",
     a: `${site.name} was founded by ${founder.name} (${founder.role}).`,
   },
   ...(supporters.length > 0
     ? [
         {
-          q: "Which programs support Ilynt Labs?",
-          a: supporters.map((s) => `${s.name} (since ${monthYear(s.since)}): ${s.description}`).join(" "),
+          q: "Which programs support ILYNT Labs?",
+          a: supporters
+            .map((s) => `${s.name}${s.since ? ` (since ${monthYear(s.since)})` : ""}: ${s.description}`)
+            .join(" "),
         },
       ]
     : []),
   {
-    q: "How can I contact Ilynt Labs?",
+    q: "How can I contact ILYNT Labs?",
     a: `By email at ${site.email} or through the contact form at ${absoluteUrl("/contact")}.`,
   },
 ];
@@ -96,8 +98,8 @@ export default function AboutPage() {
             <p>{site.description}</p>
             <p>
               Work starts with a concrete question and a small build. Some builds become products, like{" "}
-              <Link href="/products/sinyra" className="link">
-                Sinyra
+              <Link href="/products/radar" className="link">
+                Radar
               </Link>
               ; some become datasets or open-source tools; some stay experiments. Everything gets a number in the{" "}
               <Link href="/lab" className="link">

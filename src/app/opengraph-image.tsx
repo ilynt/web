@@ -1,6 +1,6 @@
 import { renderOg, ogSize } from "@/lib/og";
 
-export const alt = "Ilynt Labs — Independent AI product and R&D studio";
+export const alt = "ILYNT Labs — Independent AI product and R&D studio";
 export const size = ogSize;
 export const contentType = "image/png";
 

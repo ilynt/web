@@ -1,6 +1,6 @@
 # ilyntlabs.com
 
-Website of [Ilynt Labs](https://ilyntlabs.com) — an independent AI product and R&D studio.
+Website of [ILYNT Labs](https://ilyntlabs.com) — an independent AI product and R&D studio.
 
 Next.js 16 · React 19 · TypeScript · Tailwind CSS v4.
 
